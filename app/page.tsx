@@ -404,7 +404,97 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── SECTION 3: PINNED SERVICES & PITCH SPLIT ── */}
+      {/* ── SECTION 3: GURULLY ── */}
+      <section
+        id="gurully"
+        className="relative py-20 md:py-32 px-6 md:px-12 max-w-7xl mx-auto"
+      >
+        <div className="border-2 border-[#181818] bg-[#f5efe2] p-6 sm:p-8 md:p-10 shadow-[10px_10px_0px_#181818]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <p className="font-[var(--font-space-mono)] text-xs uppercase tracking-[0.2em] text-[#d91c1c] font-bold">
+                BRAND SPOTLIGHT
+              </p>
+              <h2 className="mt-3 font-[var(--font-anton)] text-6xl sm:text-7xl md:text-8xl uppercase leading-[0.9] tracking-tight">
+                {portfolioContent.gurully.brand}
+              </h2>
+              <p className="mt-5 font-[var(--font-space-mono)] text-sm sm:text-base uppercase tracking-wider">
+                {portfolioContent.gurully.role}
+              </p>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#181818]/85 lowercase">
+                {portfolioContent.gurully.summary}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {portfolioContent.gurully.channels.map((channel) => (
+                <a
+                  key={channel.platform}
+                  href={channel.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex min-h-52 flex-col justify-between border-2 border-[#181818] bg-[#fffaf0] p-5 transition-colors hover:bg-[#181818] hover:text-[#fffaf0]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-[var(--font-space-mono)] text-xs uppercase tracking-wider">
+                      {channel.platform}
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="h-7 w-7 shrink-0 fill-current"
+                    >
+                      {channel.platform === "Instagram" ? (
+                        <>
+                          <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            rx="5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx="12"
+                            cy="12"
+                            r="4"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          />
+                          <circle cx="17.5" cy="6.5" r="1.25" />
+                        </>
+                      ) : channel.platform === "YouTube" ? (
+                        <>
+                          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8Z" />
+                          <path d="m9.6 15.6 6.2-3.6-6.2-3.6v7.2Z" fill="#f5efe2" />
+                        </>
+                      ) : (
+                        <path d="M12.04 0C5.51 0 2.03 4.68 2.03 8.53c0 2.35.89 4.45 2.8 5.23.31.13.58.01.67-.34l.27-1.08c.09-.34.06-.46-.2-.75-.55-.65-.9-1.49-.9-2.68 0-3.45 2.58-6.54 6.72-6.54 3.66 0 5.68 2.24 5.68 5.22 0 3.93-1.74 7.25-4.33 7.25-1.43 0-2.5-1.18-2.16-2.63.41-1.73 1.21-3.59 1.21-4.84 0-1.12-.6-2.06-1.83-2.06-1.45 0-2.61 1.5-2.61 3.51 0 1.28.43 2.15.43 2.15l-1.75 7.4c-.52 2.2-.08 4.9-.04 5.17.03.16.23.2.33.08.14-.18 1.95-2.42 2.56-4.55.17-.6.99-3.88.99-3.88.49.94 1.91 1.77 3.43 1.77 4.51 0 7.57-4.11 7.57-9.61C20.87 3.91 17.37 0 12.04 0Z" />
+                      )}
+                    </svg>
+                  </div>
+                  <div className="mt-8">
+                    <p className="font-[var(--font-anton)] text-2xl uppercase leading-tight">
+                      {channel.handle}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-current/75">
+                      {channel.note}
+                    </p>
+                  </div>
+                  <span className="mt-6 font-[var(--font-space-mono)] text-xs uppercase tracking-wider text-[#d91c1c] group-hover:text-[#f5efe2]">
+                    VISIT CHANNEL ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 4: PINNED SERVICES & PITCH SPLIT ── */}
       <section
         id="services"
         className="relative py-20 md:py-32 px-6 md:px-12 max-w-7xl mx-auto"
@@ -415,23 +505,6 @@ export default function Home() {
             <h2 className="font-[var(--font-anton)] text-5xl sm:text-6xl md:text-7xl uppercase leading-[0.9] text-[#d91c1c] tracking-tight">
               I’M YOUR PERSON TO GET SH*T DONE
             </h2>
-            <div className="mt-5 border-l-4 border-[#d91c1c] bg-[#181818]/5 pl-4 py-3 pr-3">
-              <p className="font-[var(--font-space-mono)] text-xs uppercase tracking-wider text-[#d91c1c] font-bold">
-                CURRENTLY HANDLING{' '}
-                <a
-                  href="https://www.instagram.com/gurullyofficial/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline hover:text-[#181818]"
-                >
-                  @GURULLYOFFICIAL
-                </a>{' '}
-                END-TO-END
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#181818]/85 lowercase">
-                i run gurully’s official social media end-to-end — strategy, scripting, shooting, editing, and publishing across instagram, youtube, and linkedin (not just reels).
-              </p>
-            </div>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#181818]/85 lowercase">
               {portfolioContent.about.description1}
             </p>

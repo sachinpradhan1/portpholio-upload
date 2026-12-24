@@ -14,6 +14,32 @@ export const portfolioContent = {
     description2: "Every piece of content I create is built to stop the scroll, spark emotion, and drive real action — whether it's a brand campaign, a 60-second story, or a live stage."
   },
 
+  gurully: {
+    brand: "GURULLY",
+    role: "Social Media & Content — End-to-End",
+    summary: "I manage Gurully's official social media end-to-end — strategy, scripting, shooting, editing, and publishing across Instagram, YouTube, and Pinterest.",
+    channels: [
+      {
+        platform: "Instagram",
+        handle: "@gurullyofficial",
+        note: "Reels, carousels & daily content",
+        url: "https://www.instagram.com/gurullyofficial/",
+      },
+      {
+        platform: "YouTube",
+        handle: "Gurully Official",
+        note: "Long-form videos & YouTube Shorts",
+        url: "https://www.youtube.com/@Gurully",
+      },
+      {
+        platform: "Pinterest",
+        handle: "@gurullyofficial",
+        note: "Infographics, study pins & visuals",
+        url: "https://www.pinterest.com/gurullyofficial/",
+      },
+    ],
+  },
+
   // ── 3. YOUR PHOTOS (For the 3D Gallery) ──
   photos: [
     { src: '/jpg/sachin-1.jpeg', alt: 'Sachin Pradhan' },
